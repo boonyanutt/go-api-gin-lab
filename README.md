@@ -1,7 +1,7 @@
 # ระบบจัดการข้อมูลนักศึกษา (Student REST API)
 
 ชื่อ: บุณยานุช นวลสุวรรณ์
-รหัสนักศึกษา: 6609650103 
+รหัสนักศึกษา: 6609650103
 
 โปรเจกต์นี้เป็นระบบ REST API สำหรับจัดการข้อมูลนักศึกษา  
 พัฒนาด้วยภาษา Go ใช้ Gin Framework และฐานข้อมูล SQLite
@@ -21,10 +21,16 @@
 1. เปิด Command Prompt (cmd)
 2. เข้าไปยังโฟลเดอร์โปรเจกต์
 3. เปิดใช้งาน CGO (จำเป็นสำหรับ SQLite)
+
+```
 set CGO_ENABLED=1
+```
 
 4. รันโปรแกรม
+
+```
 go run main.go
+```
 
 ถ้ารันสำเร็จ ระบบจะทำงานที่:
 http://localhost:8080
@@ -65,50 +71,65 @@ POST /students
   "major": "CS",
   "gpa": 3.75
 }
+```
 
 ---
-4) แก้ไขข้อมูลนักศึกษา
 
+### 4) แก้ไขข้อมูลนักศึกษา
 PUT /students/:id
 
 ตัวอย่าง:
+
+```json
 {
   "name": "Updated Name",
   "major": "IT",
   "gpa": 3.50
 }
+```
 
 ---
-5) ลบนักศึกษา
 
+### 5) ลบนักศึกษา
 DELETE /students/:id
 
 ผลลัพธ์ที่ได้:
-    •    204 No Content
+- 204 No Content
 
-การตรวจสอบความถูกต้องของข้อมูล (Validation)
-    •    GPA ต้องอยู่ระหว่าง 0.00 - 4.00
-    •    ถ้า GPA ไม่ถูกต้อง ระบบจะส่งกลับ
-    •    400 Bad Request
-    •    พร้อมข้อความแจ้ง error
+---
+
+## การตรวจสอบความถูกต้องของข้อมูล (Validation)
+
+- GPA ต้องอยู่ระหว่าง 0.00 - 4.00
+- ถ้า GPA ไม่ถูกต้อง ระบบจะส่งกลับ:
+  - 400 Bad Request
+  - พร้อมข้อความแจ้ง error
 
 ตัวอย่างกรณีผิด:
 
+```json
 {
   "name": "Test",
   "major": "IT",
   "gpa": 10
 }
-จะได้ผลลัพธ์:
-400 Bad Request
-“gpa must be between 0.00 and 4.00”
+```
 
-การทดสอบระบบ
+ผลลัพธ์:
+400 Bad Request  
+"gpa must be between 0.00 and 4.00"
+
+---
+
+## การทดสอบระบบ
 
 ใช้ Thunder Client ใน VS Code ทดสอบ API ได้ เช่น
-    •    GET http://localhost:8080/students
-    •    POST http://localhost:8080/students
-    •    PUT http://localhost:8080/students/{id}
-    •    DELETE http://localhost:8080/students/{id}
+
+- GET http://localhost:8080/students
+- POST http://localhost:8080/students
+- PUT http://localhost:8080/students/{id}
+- DELETE http://localhost:8080/students/{id}
+
+---
 
 โปรเจกต์นี้สามารถเพิ่ม แก้ไข ลบ และดูข้อมูลนักศึกษาได้ครบตามที่กำหนดใน Lab
